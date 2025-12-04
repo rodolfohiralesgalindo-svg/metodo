@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Método de Rigidez — Rodolfo Hirales </title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+	<h1>Método de Rigidez — Rodolfo Hirales </h1>
+	<div class="app">
+		<div class="left">
+			<div class="group">
+				<b>Agregar Nodo (coordenadas cartesianas)</b>
+				<div class="row" style="margin-top:8px">
+					<input id="nodeX" type="number" placeholder="X (ej. 0)" />
+					<input id="nodeY" type="number" placeholder="Y (ej. 0)" />
+				</div>
+				<div style="margin-top:8px">
+					<select id="nodeSupport">
+						<option value="none">Sin soporte</option>
+						<option value="simple">Soporte simple</option>
+						<option value="empotrado">Empotrado</option>
+					</select>
+				</div>
+				<div style="margin-top:8px; display:flex; gap:8px">
+					<button id="addNode">Agregar Nodo</button>
+					<button id="clearNodes" class="ghost">Limpiar Nodos</button>
+				</div>
+			</div>
+
+			<div class="group">
+				<b>Lista de Nodos</b>
+				<div id="nodeList" class="list"></div>
+			</div>
+
+			<div class="group">
+				<b>Agregar Barra (conectar nodos)</b>
+				<div class="row" style="margin-top:8px">
+					<select id="barFrom"></select>
+					<select id="barTo"></select>
+				</div>
+				<div style="margin-top:8px; display:flex; gap:8px">
+					<input id="barArea" type="number" placeholder="Área (A)" value="1" style="width:110px" />
+					<button id="addBar">Agregar Barra</button>
+				</div>
+			</div>
+
+			<div class="group">
+				<b>Lista de Barras</b>
+				<div id="barList" class="list"></div>
+			</div>
+
+			<div class="group">
+				<b>Agregar Carga puntual</b>
+				<div class="row" style="margin-top:8px">
+					<input id="loadX" type="number" placeholder="X" />
+					<input id="loadY" type="number" placeholder="Y" />
+				</div>
+				<div class="row" style="margin-top:8px">
+					<input id="loadValue" type="number" placeholder="Valor (kN)" />
+					<select id="loadDir">
+						<option value="vertical">Vertical</option>
+						<option value="horizontal">Horizontal</option>
+					</select>
+				</div>
+				<div style="margin-top:8px; display:flex; gap:8px">
+					<button id="addLoad">Agregar Carga</button>
+					<button id="clearAll" class="ghost">Limpiar Todo</button>
+				</div>
+			</div>
+
+			<div class="group">
+				<b>Cargas</b>
+				<div id="loadList" class="list"></div>
+				<details class="formula-bar" style="margin-top:10px">
+					<summary><span class="chev">›</span><span class="formula-title">Fórmulas de cada barra</span><span class="muted">(opcional)</span></summary>
+					<div class="formula-content">
+						<div id="formulas" class="formulas-section"></div>
+					</div>
+				</details>
+			</div>
+
+		</div>
+
+		<div class="center"></div>
+
+		<div class="right">
+			<canvas id="canvas" width="500" height="400"></canvas>
+			<div id="status" class="status">Estado: esperando...</div>
+			<div id="dofInfo" class="status" style="margin-top:4px; font-weight:600;">GDL: —</div>
+		
+			<!-- Matriz global (suma por DOF) -->
+			<div class="element-section" style="margin-top:12px">
+				<!-- Botones de cálculo removidos; cálculo automático -->
+				<div id="globalMatrix" class="element-matrix"></div>
+				<div id="globalPartitions" class="element-matrix" style="margin-top:10px"></div>
+				<div id="globalKDD" class="element-matrix" style="margin-top:10px"></div>
+				<div class="element-section" style="margin-top:8px">
+					<div id="kddInverse" class="element-matrix"></div>
+					<div id="globalFD" class="element-matrix" style="margin-top:10px"></div>
+				</div>
+			</div>
+
+			<!-- Sección de matriz elemental y esfuerzo (restaurada) -->
+			<div class="element-section">
+				<div id="elementMatrix" class="element-matrix"></div>
+			</div>
+				<!-- Matriz de fuerzas (vector de cargas por DOF) -->
+				<div class="element-section" style="margin-top:12px">
+					<div id="forceMatrix" class="element-matrix"></div>
+					<div id="displacementsD" class="element-matrix" style="margin-top:10px"></div>
+				</div>
+
+                
+
+				<!-- AR al final de la columna derecha -->
+				<div class="element-section" style="margin-top:12px">
+					<div id="globalAR" class="element-matrix"></div>
+				</div>
+		</div>
+	</div>
+
+  <!-- MathJax para fórmulas -->
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
+
+ 

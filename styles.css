@@ -1,0 +1,265 @@
+:root {
+  --panel: #f7f9fb;
+  --accent: #1976d2;
+}
+
+body {
+  font-family: Inter, Segoe UI, Arial;
+  margin: 12px;
+  color: #222;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 640px 1fr 1fr; /* permitir que la columna derecha se adapte */
+  gap: 16px;
+  align-items: start;
+}
+
+.left {
+  width: 640px;
+  background: var(--panel);
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+.right {
+  width: auto; /* ancho flexible */
+}
+
+h1 {
+  font-size: 18px;
+  margin: 4px 0 12px;
+}
+
+.group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+input[type=number],
+input[type=text],
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #d9e1e8;
+  border-radius: 6px;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid #d0d7de;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row>* {
+  flex: 1;
+}
+
+.list {
+  background: #fff;
+  border: 1px solid #e7eef7;
+  border-radius: 6px;
+  padding: 8px;
+  max-height: 200px;
+  overflow: auto;
+}
+
+.list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px;
+  border-bottom: 1px dashed #f0f4f8;
+}
+
+.muted {
+  font-size: 13px;
+  color: #666;
+}
+
+canvas {
+  border: 1px solid #c9d8ea;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.status {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #333;
+}
+
+/* sección para la matriz elemental */
+.element-section { margin-top: 12px; }
+.element-section select { padding: 8px; border-radius: 6px; border: 1px solid #d9e1e8; }
+.element-section button { padding: 8px 10px; border-radius: 6px; }
+.element-matrix { margin-top: 10px; background: #fff; border: 1px solid #e7eef7; padding: 12px; border-radius: 8px; min-height: 80px; font-family: 'Courier New', monospace; color: #0b2433; width: 100%; box-sizing: border-box; }
+.element-matrix .label { font-weight:700; color:#0f4fa8; margin-bottom:8px; display:block }
+/* Mejora visual para matriz: más clara y separaciones visibles */
+.element-matrix { box-shadow: 0 4px 14px rgba(14,54,108,0.06); }
+.element-matrix .matrix-latex { font-size: 16px; line-height: 1.6; padding: 8px 10px; border: 1px dashed #c9d8ea; border-radius: 8px; background: #f8fbff; }
+.matrix-headers { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; align-items:center }
+.matrix-headers .badge { background:#edf2ff; color:#0f4fa8; border:1px solid #c8ddf4; padding:3px 6px; border-radius:999px; font-size:11px; font-family: Inter, Arial; }
+.matrix-rows { display:flex; gap:6px; flex-wrap:wrap; margin-top:4px }
+.matrix-rows .badge { background:#f3e8ff; color:#6a1b9a; border:1px solid #d9c5f2; padding:3px 6px; border-radius:999px; font-size:11px; font-family: Inter, Arial; }
+.dof-vector { margin-top:6px; background:#fff; border:1px solid #e6eef7; border-radius:8px; padding:6px 8px; font-family:'Courier New', monospace; color:#0b2433; font-size:12px; line-height:1.2 }
+/* Tabla alternativa para asegurar alineación perfecta de columnas */
+.matrix-table { margin-top:8px; width:30%; border-collapse: separate; border-spacing: 0; overflow:auto; }
+.matrix-table thead th { background:#edf2ff; color:#0f4fa8; border:1px solid #c8ddf4; font-weight:600; padding:4px 6px; text-align:center; font-family: Inter, Arial; font-size:12px; }
+.matrix-table tbody th { background:#f3e8ff; color:#6a1b9a; border:1px solid #d9c5f2; font-weight:600; padding:4px 6px; text-align:center; font-family: Inter, Arial; font-size:12px; }
+.matrix-table td { background:#fff; border:1px solid #e6eef7; padding:4px 8px; text-align:center; font-family: 'Courier New', monospace; color:#0b2433; font-size:12px; }
+.matrix-table tr:first-child th { border-top-left-radius:8px; }
+.matrix-table thead tr th:first-child { border-top-left-radius:8px; }
+.matrix-table thead tr th:last-child { border-top-right-radius:8px; }
+.matrix-table tbody tr:last-child td:last-child { border-bottom-right-radius:8px; }
+.matrix-table caption { caption-side: top; text-align: center; font-weight:700; color:#0f4fa8; margin-bottom:4px; font-size:13px; }
+
+/* sección de esfuerzo axial */
+.stress-section { margin-top: 10px; }
+.stress-result { margin-top: 8px; background:#fff; border:1px solid #eaeff6; padding:10px; border-radius:6px; min-height:40px; color:#0b2433; }
+.stress-result .muted { color:#666 }
+.stress-result .value { font-weight:700; font-size:15px; color:#b02a2a }
+
+.formulas-section {
+  background: #f9fafc;
+  border: 1px solid #dbe5f1;
+  border-radius: 8px;
+  margin-top: 24px;
+  padding: 18px 22px 12px 22px;
+  box-shadow: 0 2px 8px #e6eef7;
+  max-width: 100%;
+  min-height: 320px; /* evitar que se haga demasiado pequeño cuando los dropdowns están cerrados */
+}
+.formulas-section b {
+  color: #1976d2;
+  font-size: 17px;
+  display: block;
+  margin-bottom: 10px;
+}
+.formula-bar {
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed #c9d8ea;
+}
+.formula-header {
+  font-weight: 700;
+  color: #0f4fa8;
+  margin-bottom: 8px;
+}
+.formula-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 0px;
+  align-items: start;
+}
+.formula-item {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+.formula-label {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 4px;
+}
+.formula-value {
+  font-size: 14px;
+  color: #222;
+}
+.formula-bar:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.formulas-section ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+.formulas-section li {
+  margin-bottom: 0;
+}
+.formulas-section .muted {
+  color: #888;
+  font-size: 14px;
+}
+
+/* estilos para dropdowns de fórmulas */
+details.formula-bar {
+  background: #fff;
+  border: 1px solid #e6eef7;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  min-height: 56px;
+}
+details.formula-bar summary {
+  list-style: none;
+  cursor: pointer;
+  font-weight: 700;
+  color: #0f4fa8;
+  padding: 10px 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  gap: 12px;
+}
+details.formula-bar summary::-webkit-details-marker { display: none; }
+details.formula-bar summary .muted { font-weight: 600; color: #666; margin-left: 12px; }
+details.formula-bar[open] { box-shadow: 0 6px 18px rgba(14,54,108,0.06); }
+.formula-content { margin-top: 10px; }
+
+/* animación suave para el plegado */
+.formula-content { max-height: 0; overflow: hidden; transition: max-height 0.28s ease; }
+details.formula-bar[open] .formula-content { max-height: none; overflow: visible; }
+details.formula-bar { border-color: #e6eef7; transition: box-shadow 220ms ease, border-color 220ms ease, transform 160ms ease; }
+details.formula-bar:hover { transform: translateY(-2px); }
+details.formula-bar[open] { box-shadow: 0 10px 30px rgba(14,54,108,0.12); border-color: #c8ddf4; }
+.chev { display: inline-block; width: 18px; height: 18px; line-height: 18px; text-align: center; margin-right: 8px; color: #0f4fa8; transform-origin: 50% 50%; transition: transform 220ms cubic-bezier(.2,.9,.2,1); font-size: 14px; }
+details.formula-bar[open] .chev { transform: rotate(90deg); }
+.formula-title { flex: 1 1 auto; font-weight: 700; }
+
+.formula-item { padding: 8px; border-radius: 6px; background: #fbfdff; }
+.formula-label { font-size: 13px; color: #58606a; margin-bottom: 6px; }
+.formula-value { font-size: 15px; color: #0b2433; }
+
+.result-box { display: block; width: 100%; }
+
+.result-box {
+  border: 2px solid #1976d2;
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: block;
+  color: #0b3d91;
+  margin-top: 10px;
+  box-shadow: 0 1px 0 rgba(25,118,210,0.06);
+  font-weight: 600;
+  overflow: visible;
+}
